@@ -1,5 +1,5 @@
 ﻿<p align="center">
-  <img src="docs/banner.svg" alt="AxOntos" width="100%"/>
+  <img src="docs/banner.svg" alt="AxOntos — sovereign research intelligence" width="100%"/>
 </p>
 
 # AxOntos
