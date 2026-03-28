@@ -1,8 +1,8 @@
-<p align="center">
-  <img src="docs/banner.svg" alt="Sovereign RAG" width="100%"/>
+﻿<p align="center">
+  <img src="docs/banner.svg" alt="AxOntos" width="100%"/>
 </p>
 
-# Sovereign RAG
+# AxOntos
 
 **Your research corpus. Your infrastructure. Your intelligence.**
 
@@ -14,7 +14,7 @@ This is not a toy RAG demo. It is a production-grade research tool with hybrid s
 
 ## What Makes This More Than a Basic RAG
 
-| Feature | Basic RAG | Sovereign RAG |
+| Feature | Basic RAG | AxOntos |
 |---------|-----------|---------------|
 | Search | Vector only | Hybrid vector + keyword with acronym expansion |
 | Models | Single | Dual-tier: local Ollama + optional Anthropic cloud |
@@ -39,8 +39,8 @@ This is not a toy RAG demo. It is a production-grade research tool with hybrid s
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/ash23x/sovereign-rag.git
-cd sovereign-rag
+git clone https://github.com/ash23x/axontos.git
+cd axontos
 pip install -r requirements.txt
 cp .env.example .env
 ```
@@ -176,7 +176,7 @@ All endpoints served from the FastAPI backend on port 8500.
 
 ## Acronym Expansion
 
-Embedding models don't understand domain acronyms. "NLP" embeds as three characters, not as "Natural Language Processing." Sovereign RAG maintains an acronym dictionary that transparently expands queries before embedding.
+Embedding models don't understand domain acronyms. "NLP" embeds as three characters, not as "Natural Language Processing." AxOntos maintains an acronym dictionary that transparently expands queries before embedding.
 
 Edit `jarvis/search.py` to add your domain-specific acronyms:
 
@@ -202,8 +202,8 @@ docker-compose up --build
 ```
 
 This starts two containers:
-- **sovereign-rag-api** on port 8500 (FastAPI + ChromaDB)
-- **sovereign-rag-frontend** on port 8080 (nginx + React build)
+- **axontos-api** on port 8500 (FastAPI + ChromaDB)
+- **axontos-frontend** on port 8080 (nginx + React build)
 
 Open **http://localhost:8080** — single port, no proxy config needed.
 
@@ -263,7 +263,7 @@ The design is a dark theme with gold accent instrumentation. It looks like a res
 ## Project Structure
 
 ```
-sovereign-rag/
+axontos/
 ├── jarvis/                     # Core Python package
 │   ├── config.py               # Environment-driven configuration
 │   ├── search.py               # Hybrid search + acronym expansion

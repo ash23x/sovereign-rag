@@ -1,10 +1,10 @@
-version: "3.8"
+﻿version: "3.8"
 
 services:
   # ── Backend API ─────────────────────────────────────
   api:
     build: .
-    container_name: sovereign-rag-api
+    container_name: axontos-api
     ports:
       - "8500:8500"
     volumes:
@@ -24,7 +24,7 @@ services:
   # ── Frontend ────────────────────────────────────────
   frontend:
     build: ./frontend
-    container_name: sovereign-rag-frontend
+    container_name: axontos-frontend
     ports:
       - "8080:80"
     depends_on:
