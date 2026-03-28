@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  # ── Backend API ─────────────────────────────────────
+  api:
+    build: .
+    container_name: sovereign-rag-api
+    ports:
+      - "8500:8500"
+    volumes:
+      - rag-chroma:/data/chromadb
+      - ./manifest.json:/data/manifest.json:ro
+      # Mount your PDF library (read-only)
+      - ./corpus:/data/pdfs:ro
+    environment:
+      - SRAG_OLLAMA_URL=http://host.docker.internal:11434
+      - SRAG_EMBED_MODEL=nomic-embed-text:latest
+      - SRAG_CHAT_MODEL=llama3.1:8b
+      - SRAG_CHROMA=/data/chromadb
+      - SRAG_MANIFEST=/data/manifest.json
+      - SRAG_PDF_ROOTS=/data/pdfs
+    restart: unless-stopped
+
+  # ── Frontend ────────────────────────────────────────
+  frontend:
+    build: ./frontend
+    container_name: sovereign-rag-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  rag-chroma:
