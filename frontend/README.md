@@ -6,11 +6,11 @@ Bentley-edition frontend for the JARVIS V2 Research Intelligence System.
 
 ```bash
 # 1. Start the API backend (in one terminal)
-cd D:\JarvisV2
+cd /path/to/jarvis
 uvicorn jarvis.api:app --host 0.0.0.0 --port 8500
 
 # 2. Start the frontend (in another terminal)
-cd D:\JarvisV2\frontend
+cd /path/to/jarvis/frontend
 npm install
 npm run dev
 ```
@@ -20,7 +20,7 @@ Open http://localhost:3000 — Vite proxies `/api/*` to the backend.
 ## Docker Deployment
 
 ```bash
-cd D:\JarvisV2
+cd /path/to/jarvis
 docker compose up --build -d
 ```
 

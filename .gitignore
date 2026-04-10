@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 chromadb/
 corpus/
 manifest.json
@@ -9,5 +11,9 @@ __pycache__/
 node_modules/
 dist/
 *.log
+*.key
+*.pem
+anthropic_key*
+vault_data.js
 .DS_Store
 Thumbs.db
